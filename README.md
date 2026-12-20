@@ -1,31 +1,43 @@
-# AI Trust Insights
+# 🔍 AI Trust Insights
 
-Analyzing user trust in AI-generated responses across 6 models and 12 query categories.
+**How much do people trust AI-generated answers, and what drives that trust? A full data collection and preprocessing pipeline on 1,000 user-rated responses from 6 AI models.**
 
-## Overview
-- Dataset: 1,000 responses rated by real users (Kaggle)
-- Models analyzed: Claude, GPT-4, Gemini, ChatGPT-3.5, Llama, Mistral
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![NLTK](https://img.shields.io/badge/NLTK-154F5B)
 
-## What We Did
-- Missing value imputation (935 cells)
-- Outlier detection via IQR & boxplots
-- Feature scaling: MinMaxScaler & RobustScaler
-- Dimensionality reduction: PCA (99.42% variance retained)
-- Feature selection: RFE (top 3 features)
-- Encoding: One-Hot & Label Encoding
+> Course project for **Data Collection and Preprocessing**, College of Computing, Umm Al-Qura University (team of 6).
 
-## Key Finding
-AI confidence is the strongest predictor of user trust:
-- Confidence ↔ Accuracy: r = 0.86
-- Confidence ↔ Trust: r = 0.70
+## 📂 Dataset
+- 1,000 AI responses rated by real users (Kaggle), across 23 attributes
+- **Models:** Claude, GPT-4, Gemini, ChatGPT-3.5, Llama and Mistral
+- **12 query categories**, including math, creative writing, financial advice and opinion-based questions
+- Key fields include AI confidence, answer accuracy, trust score (out of 10), verification time, and whether the answer cited sources, hedged or included a disclaimer
 
-## Tools
-Python · Pandas · Scikit-learn · Matplotlib · Seaborn
+## 🔧 What we did
 
-## Team 
+| Stage | Steps |
+|---|---|
+| **Exploration** | Inspected the data, handled duplicates, added IDs, sampled rows, and summarized with `groupby` and `pivot_table` |
+| **Missing values** | Imputed 935 missing cells, choosing a method for each column type |
+| **Outliers** | Detected outliers with boxplots and the IQR rule, then reviewed and treated them |
+| **Scaling and encoding** | Checked skewness, then applied MinMaxScaler and RobustScaler, plus one-hot and label encoding |
+| **Feature selection** | Used a correlation filter, RFE (top 3 features) and PCA (2 components keep 99.42% of the variance) |
+| **Reshaping** | Used pivot / melt, stack / unstack, crosstab and `cut()` binning to produce tidy data |
+| **Text preprocessing** | Normalized text, removed punctuation and stopwords, tokenized, applied stemming and lemmatization, and counted word frequencies |
+
+## 💡 Key finding
+**AI confidence is the strongest signal of user trust:**
+- Confidence ↔ accuracy: **r = 0.86**
+- Confidence ↔ trust: **r = 0.70**
+
+When a model sounds more confident, users trust it more, and in this data confident answers were also more accurate.
+
+## 🛠️ Tools
+Python · Pandas · NumPy · Scikit-learn · NLTK · Matplotlib · Seaborn · Jupyter
+
+## 👩‍💻 Team
 Ebdaa Btawi · Eejab Ali · Ensherah Alghamdi · Dina Rummani · Nouf bin Taleb · Rivan Alnabati
 
-## Supervisor
-Project completed as part of Data Collection and Preprocessing under the supervision of Dr. Maram Barifah 
-
-*Completed at Umm Al-Qura University — College of Computing*
+Supervised by Dr. Maram Barifah · College of Computing, Umm Al-Qura University
